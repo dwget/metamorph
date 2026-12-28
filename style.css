@@ -28,7 +28,6 @@ body {
   overflow: hidden;
 }
 
-/* Фоновый канвас для будущего Three.js */
 #bg-canvas {
   position: fixed;
   inset: 0;
@@ -38,7 +37,6 @@ body {
   pointer-events: none;
 }
 
-/* Легкий эффект ЭЛТ-экрана (сканлайны) */
 body::after {
   content: "";
   position: fixed;
@@ -126,7 +124,6 @@ body::after {
   background: rgba(0, 229, 255, 0.15);
 }
 
-/* Мигающий курсор во время печати */
 .cursor::after {
   content: "█";
   animation: blink 1s step-end infinite;
