@@ -4,10 +4,8 @@ const inputEl = document.getElementById("terminal-input");
 
 let isTyping = false;
 
-// Утилита паузы
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Плавная печать одной строки посимвольно
 async function typeLine(text, { speed = 22, className = "" } = {}) {
   const line = document.createElement("div");
   line.className = `line cursor ${className}`.trim();
@@ -22,7 +20,6 @@ async function typeLine(text, { speed = 22, className = "" } = {}) {
   line.classList.remove("cursor");
 }
 
-// Вывод HTML-блока (удобно для кликабельных команд и ссылок)
 function printHTML(html, className = "") {
   const line = document.createElement("div");
   line.className = `line ${className}`.trim();
@@ -31,7 +28,6 @@ function printHTML(html, className = "") {
   outputEl.scrollTop = outputEl.scrollHeight;
 }
 
-// База команд резюме (легко расширять)
 const COMMANDS = {
   help: async () => {
     await typeLine("Доступные команды:", { speed: 15 });
@@ -61,7 +57,6 @@ const COMMANDS = {
   }
 };
 
-// Обработка выполнения команды
 async function runCommand(rawCmd) {
   if (isTyping) return;
   const cmd = rawCmd.trim().toLowerCase();
@@ -98,7 +93,6 @@ async function bootSequence() {
   inputEl.focus();
 }
 
-// Ввод с клавиатуры
 inputEl.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     const val = inputEl.value;
@@ -107,7 +101,6 @@ inputEl.addEventListener("keydown", (e) => {
   }
 });
 
-// Клик по интерактивным командам в тексте
 outputEl.addEventListener("click", (e) => {
   const target = e.target.closest("[data-cmd]");
   if (target) {
@@ -115,7 +108,6 @@ outputEl.addEventListener("click", (e) => {
   }
 });
 
-// Фокус в поле ввода при клике в любое место окна терминала
 document.querySelector(".terminal-window").addEventListener("click", (e) => {
   if (e.target.tagName !== "A" && !e.target.dataset.cmd) {
     inputEl.focus();
