@@ -6,7 +6,7 @@ let isTyping = false;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function typeLine(text, { speed = 22, className = "" } = {}) {
+async function typeLine(text, { speed = 18, className = "" } = {}) {
   const line = document.createElement("div");
   line.className = `line cursor ${className}`.trim();
   outputEl.appendChild(line);
@@ -30,27 +30,27 @@ function printHTML(html, className = "") {
 
 const COMMANDS = {
   help: async () => {
-    await typeLine("Доступные команды:", { speed: 15 });
+    await typeLine("Available commands:", { speed: 12 });
     printHTML(
-      `  <span class="cmd-link" data-cmd="about">about</span>    — кто я и чем занимаюсь\n` +
-      `  <span class="cmd-link" data-cmd="projects">projects</span> — избранные работы\n` +
-      `  <span class="cmd-link" data-cmd="contact">contact</span>  — как связаться\n` +
-      `  <span class="cmd-link" data-cmd="clear">clear</span>    — очистить экран`
+      `  <span class="cmd-link" data-cmd="about">about</span>     — background & focus\n` +
+      `  <span class="cmd-link" data-cmd="works">works</span>     — selected projects\n` +
+      `  <span class="cmd-link" data-cmd="contact">contact</span>   — links & inquiries\n` +
+      `  <span class="cmd-link" data-cmd="clear">clear</span>     — clear output`
     );
   },
   about: async () => {
-    await typeLine("[PROFILE] Имя / Никнейм — Роль / Специализация", { speed: 18 });
-    await typeLine("Краткое описание опыта, подхода к работе и стека технологий.", { speed: 18 });
+    await typeLine("NAME / ROLE", { speed: 15 });
+    await typeLine("Multidisciplinary developer & digital artist exploring generative systems and web interfaces.", { speed: 15 });
   },
-  projects: async () => {
-    await typeLine("[PROJECTS]", { speed: 15 });
-    await typeLine("01. Project Alpha — описание проекта и технологий", { speed: 18 });
-    await typeLine("02. Project Beta  — описание проекта и технологий", { speed: 18 });
+  works: async () => {
+    await typeLine("SELECTED WORKS", { speed: 12 });
+    await typeLine("01. Metamorph — generative audio-visual study", { speed: 15 });
+    await typeLine("02. System II — interactive WebGL environment", { speed: 15 });
   },
   contact: async () => {
-    await typeLine("[CONTACTS]", { speed: 15 });
-    printHTML(`  GitHub:   <a href="https://github.com" target="_blank" class="cmd-link">https://github.com</a>`);
-    printHTML(`  Telegram: <a href="https://t.me" target="_blank" class="cmd-link">@username</a>`);
+    await typeLine("CONTACT", { speed: 12 });
+    printHTML(`  GitHub   <a href="https://github.com" target="_blank" class="cmd-link">https://github.com</a>`);
+    printHTML(`  Email    <a href="mailto:hello@example.com" class="cmd-link">hello@example.com</a>`);
   },
   clear: async () => {
     outputEl.innerHTML = "";
@@ -65,12 +65,12 @@ async function runCommand(rawCmd) {
   isTyping = true;
   inputContainer.style.display = "none";
 
-  printHTML(`guest@portfolio:~$ ${cmd}`, "cmd-echo");
+  printHTML(`visitor@metamorph:~$ ${cmd}`, "cmd-echo");
 
   if (COMMANDS[cmd]) {
     await COMMANDS[cmd]();
   } else {
-    await typeLine(`Команда не найдена: "${cmd}". Введите help для списка команд.`, { speed: 15 });
+    await typeLine(`command not found: ${cmd}. Type 'help' for available commands.`, { speed: 12 });
   }
 
   isTyping = false;
@@ -78,14 +78,11 @@ async function runCommand(rawCmd) {
   inputEl.focus();
 }
 
-// Приветственный сценарий при загрузке страницы
 async function bootSequence() {
   isTyping = true;
-  await typeLine("Initializing system...", { speed: 25 });
-  await sleep(300);
-  await typeLine("Loading profile module [OK]", { speed: 20 });
+  await typeLine("metamorph v0.1", { speed: 20 });
   await sleep(200);
-  await typeLine("Добро пожаловать. Введите или нажмите на команду ниже:", { speed: 20 });
+  await typeLine("Ready. Select or enter a command:", { speed: 16 });
   await COMMANDS.help();
 
   isTyping = false;
